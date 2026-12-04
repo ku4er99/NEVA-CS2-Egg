@@ -128,8 +128,8 @@ curl() {
     local tag=v-new name=addon.zip
     case "$url" in
         *metamod-source*) tag=2.0.0.2000; name=mmsource-2.0.0-git2000-linux.tar.gz ;;
-        *CounterStrikeSharp*) name=counterstrikesharp-with-runtime-linux-v-new.zip ;;
-        *MultiAddonManager*) name=MultiAddonManager-steamrt3.tar.gz ;;
+        https://api.github.com/repos/roflmuffin/CounterStrikeSharp/releases/*) name=counterstrikesharp-with-runtime-linux-v-new.zip ;;
+        https://api.github.com/repos/Source2ZE/MultiAddonManager/releases/*) name=MultiAddonManager-steamrt3.tar.gz ;;
         *swiftlys2*) name=swiftlys2-linux-with-runtimes.zip ;;
         *modsharp-public*)
             printf '%s' '{"tag_name":"git-new","assets":[{"name":"core-linux.zip","browser_download_url":"https://fixture.invalid/core"},{"name":"core-linux-extensions.zip","browser_download_url":"https://fixture.invalid/extensions"}]}'

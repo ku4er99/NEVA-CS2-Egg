@@ -54,32 +54,27 @@ asset download failure, before replacing any plugin files.
 installations, healthy version checks, upgrades, pinned/latest routes, private-token
 redaction and the combined Metamod/MAM/CSS/NAP startup under strict Bash error handling.
 
-## CS2 1.41.9.7 hotfix sources
+## Official CSS and MultiAddonManager releases
 
-CSS downloads releases from [NaMol4anke/CounterStrikeSharp](https://github.com/NaMol4anke/CounterStrikeSharp/releases/tag/v1.0.379-neva.2).
-MultiAddonManager downloads releases from [NaMol4anke/MultiAddonManager](https://github.com/NaMol4anke/MultiAddonManager/releases/tag/v1.7.3-neva.2).
-Both community builds include the fixed SDK network-message layout; CSS also includes
-the Linux ClientPrint gamedata fix, and MAM includes the ReplyConnection signature fix.
-
-Configure exact tags in the SMS provisioning environment:
+For the November 23 CS2 update, use the official
+[CounterStrikeSharp v1.0.381](https://github.com/roflmuffin/CounterStrikeSharp/releases/tag/v1.0.381)
+and [MultiAddonManager v1.7.5](https://github.com/Source2ZE/MultiAddonManager/releases/tag/v1.7.5).
+Replace the fork tags in the SMS provisioning environment:
 
 ```dotenv
-Provisioning__Environment__CSS_RELEASE_TAG=v1.0.379-neva.2
-Provisioning__Environment__MAM_RELEASE_TAG=v1.7.3-neva.2
+Provisioning__Environment__CSS_RELEASE_TAG=v1.0.381
+Provisioning__Environment__MAM_RELEASE_TAG=v1.7.5
 ```
 
-SMS sets `RELEASE_FREEZE=1` and passes these tags to the Egg before starting a managed
-match. Do not use `latest` for these two settings: the current SMS resolver looks up
-`latest` in the upstream repositories, while these tags belong to the hotfix forks.
-Apply the SMS configuration and restart SMS so it loads the new settings.
-
-The updater scripts are copied into the Docker image. Build and publish the changed
-Egg, then set `Provisioning__DockerImage` to that image's new tag or immutable digest.
-Changing the panel Egg JSON or release tags alone does not replace the updater scripts.
+The Docker image contains the updater scripts. Build and publish the updated Egg,
+then apply its tag or digest in `Provisioning__DockerImage` together with both
+release tags and restart SMS. SMS passes the resolved tags with `RELEASE_FREEZE=1`.
 Keep `INSTALL_CSS=1`, `NAP_ENABLED=1`, and `INSTALL_MULTIADDONMANAGER=1` when using boards.
 CSS selects the Linux with-runtime ZIP; MAM selects the SteamRT3 tarball.
 
-Validate a test slot through the normal SMS match startup, including player joins,
+Start an idle test slot and check `egg/versions.txt` for `CSS=v1.0.381` and
+`MultiAddonManager=v1.7.5`. An API outage can leave the previous versions installed.
+Validate the normal SMS match startup, including player joins,
 Workshop downloads, NAP, board rendering, reconnects, map changes, warmup and live rounds.
 Successful package builds do not establish match readiness.
 
